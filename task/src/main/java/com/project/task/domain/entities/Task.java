@@ -30,6 +30,10 @@ public class Task {
     @Column(name = "priority", nullable = false)
     private TaskPriority priority;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "task_list_id", nullable = false)
+    private TaskList tasklist;
+
     @Column(name = "created_date", nullable = false, updatable = false)
     private LocalDateTime createdDate;
 
@@ -39,13 +43,14 @@ public class Task {
     public Task() {
     }
 
-    public Task(UUID id, String title, String description, LocalDateTime dueDate, TaskStatus status, TaskPriority priority, LocalDateTime createdDate, LocalDateTime update) {
+    public Task(UUID id, String title, String description, LocalDateTime dueDate, TaskStatus status, TaskPriority priority, TaskList tasklist, LocalDateTime createdDate, LocalDateTime update) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.status = status;
         this.priority = priority;
+        this.tasklist = tasklist;
         this.createdDate = createdDate;
         this.update = update;
     }
@@ -98,6 +103,14 @@ public class Task {
         this.priority = priority;
     }
 
+    public TaskList getTasklist() {
+        return tasklist;
+    }
+
+    public void setTasklist(TaskList tasklist) {
+        this.tasklist = tasklist;
+    }
+
     public LocalDateTime getCreatedDate() {
         return createdDate;
     }
@@ -118,12 +131,12 @@ public class Task {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Task task = (Task) o;
-        return Objects.equals(id, task.id) && Objects.equals(title, task.title) && Objects.equals(description, task.description) && Objects.equals(dueDate, task.dueDate) && Objects.equals(status, task.status) && Objects.equals(priority, task.priority) && Objects.equals(createdDate, task.createdDate) && Objects.equals(update, task.update);
+        return Objects.equals(id, task.id) && Objects.equals(title, task.title) && Objects.equals(description, task.description) && Objects.equals(dueDate, task.dueDate) && status == task.status && priority == task.priority && Objects.equals(tasklist, task.tasklist) && Objects.equals(createdDate, task.createdDate) && Objects.equals(update, task.update);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, title, description, dueDate, status, priority, createdDate, update);
+        return Objects.hash(id, title, description, dueDate, status, priority, tasklist, createdDate, update);
     }
 
     @Override
@@ -135,6 +148,7 @@ public class Task {
                 ", dueDate=" + dueDate +
                 ", status=" + status +
                 ", priority=" + priority +
+                ", tasklist=" + tasklist +
                 ", createdDate=" + createdDate +
                 ", update=" + update +
                 '}';
